@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: #EFE5CE;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 16px;
+        }
+
+        .notepad {
+            background-color: #FAF3E0;
+            width: 100%;
+            max-width: 440px;
+            min-height: 680px;
+            padding: 36px 32px 48px;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(93, 58, 36, 0.12);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            color: #6B442A;
+            font-size: 2.3rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* Cute Bear SVG Container */
+        .bear-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        /* Add Task Form */
+        .add-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .add-form input[type="text"] {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 2px dashed #8C6246;
+            padding: 8px 4px;
+            font-size: 1rem;
+            color: #4A2E1B;
+            outline: none;
+        }
+
+        .add-form input[type="text"]::placeholder {
+            color: #A6846C;
+        }
+
+        .add-form button {
+            background-color: #A6754E;
+            color: #FAF3E0;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-form button:hover {
+            background-color: #825736;
+        }
+
+        /* Todo List Rows */
+        .todo-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .checkbox {
+            width: 28px;
+            height: 28px;
+            border: 2.5px solid #2D241E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #6B442A;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: background 0.15s;
+        }
+
+        .checkbox:hover {
+            background-color: rgba(166, 117, 78, 0.15);
+        }
+
+        .task-line {
+            flex: 1;
+            border-bottom: 3px dotted #2D241E;
+            padding-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 28px;
+        }
+
+        .task-text {
+            color: #3D281A;
+            font-size: 1.05rem;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .task-text.completed {
+            text-decoration: line-through;
+            color: #9E826E;
+        }
+
+        .delete-btn {
+            text-decoration: none;
+            color: #B87A62;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding-left: 8px;
+            opacity: 0.7;
+        }
+
+        .delete-btn:hover {
+            opacity: 1;
+            color: #9E3B24;
+        }
+    </style>
+</head>
+<body>
+    <div class="notepad">
+        <div class="header">
+            <h1>TO DO LIST</h1>
+            <div class="bear-wrapper">
+                <!-- Custom SVG Peeking Bear -->
+                <svg width="240" height="95" viewBox="0 0 240 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left Ear -->
+                    <circle cx="88" cy="30" r="14" fill="#A6754E"/>
+                    <circle cx="89" cy="31" r="7" fill="#7D5233"/>
+                    <!-- Right Ear -->
+                    <circle cx="136" cy="20" r="14" fill="#A6754E"/>
+                    <circle cx="135" cy="21" r="7" fill="#7D5233"/>
+                    <!-- Head -->
+                    <ellipse cx="114" cy="48" rx="34" ry="30" transform="rotate(-12 114 48)" fill="#A6754E"/>
+                    <!-- Eyes -->
+                    <circle cx="98" cy="52" r="3.5" fill="#231710"/>
+                    <circle cx="126" cy="44" r="3.5" fill="#231710"/>
+                    <!-- Cheeks -->
+                    <ellipse cx="94" cy="59" rx="4.5" ry="2.5" fill="#C48768" opacity="0.7"/>
+                    <ellipse cx="132" cy="51" rx="4.5" ry="2.5" fill="#C48768" opacity="0.7"/>
+                    <!-- Snout & Smile -->
+                    <path d="M109 49C109 47.5 114 46.5 115 48C116 49.5 113 52 112 52C111 52 109 50.5 109 49Z" fill="#231710"/>
+                    <path d="M107 56C109 58 112 57 112.5 54C113 57 117 57 118 54" stroke="#231710" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Resting Paw -->
+                    <path d="M142 74C142 64 152 59 164 59C176 59 183 65 183 74H142Z" fill="#A6754E"/>
+                    <!-- Shelf Line -->
+                    <line x1="25" y1="75" x2="215" y2="75" stroke="#C9A88A" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <form class="add-form" action="/add" method="POST">
+            <input type="text" name="title" placeholder="Write a new task..." required autocomplete="off">
+            <button type="submit">Add</button>
+        </form>
+
+        <ul class="todo-list">
+            {% for todo in todos %}
+            <li class="todo-item">
+                <a href="/toggle/{{ todo.id }}" class="checkbox" title="Mark complete">
+                    {% if todo.done %}✓{% endif %}
+                </a>
+                <div class="task-line">
+                    <span class="task-text {% if todo.done %}completed{% endif %}">
+                        {{ todo.title }}
+                    </span>
+                    <a href="/delete/{{ todo.id }}" class="delete-btn" title="Delete task">✕</a>
+                </div>
+            </li>
+            {% endfor %}
+
+            {# Render empty dotted lines so the notepad looks full even with few tasks #}
+            {% set empty_rows = 7 - (todos|length) %}
+            {% if empty_rows > 0 %}
+                {% for _ in range(empty_rows) %}
+                <li class="todo-item">
+                    <span class="checkbox"></span>
+                    <div class="task-line"></div>
+                </li>
+                {% endfor %}
+            {% endif %}
+        </ul>
+    </div>
+</body>
+</html>
