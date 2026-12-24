@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    # Internal port only: Dokploy's Traefik routes your domain to it
+    expose:
+      - "8000"
+    volumes:
+      # Keeps the SQLite database across redeploys
+      - todo_data:/app/instance
+
+volumes:
+  todo_data:
